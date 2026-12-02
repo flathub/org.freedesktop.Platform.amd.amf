@@ -11,8 +11,9 @@ modules:
     buildsystem: simple
     build-commands:
       - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
-      - ar p amf-amdgpu-pro.deb data.tar.xz | tar -xJ --strip-components=5 -C ${FLATPAK_DEST}
-      - ar p libamdenc-amdgpu-pro.deb data.tar.xz | tar -xJ --strip-components=5 -C ${FLATPAK_DEST}
+      - mkdir -p ${FLATPAK_DEST}/lib
+      - ar p amf-amdgpu-pro.deb data.tar.xz | tar -xJ --strip-components=5 -C ${FLATPAK_DEST}/lib ./opt/amf/lib/x86_64-linux-gnu
+      - ar p libamdenc-amdgpu-pro.deb data.tar.xz | tar -xJ --strip-components=5 -C ${FLATPAK_DEST}/lib ./opt/amf/lib/x86_64-linux-gnu
       - mkdir -p ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/amf
       - ar p amf-amdgpu-pro.deb data.tar.xz | tar -xJ --strip-components=5 -C ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/amf ./usr/share/doc/amf-amdgpu-pro/copyright
 
